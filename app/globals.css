@@ -1,26 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* === KET CRÊPERIE  === */
+
+.ket-page {
+  min-height: 100vh;
+  background:radial-gradient(rgb(233, 158, 174), rgb(210, 194, 194)) ;
+  color: black;
+  padding-top: 40px;
+  padding-bottom: 64px;
+  overflow: hidden;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.ket-titre {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: black;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.ket-sous-titre {
+  text-align: center;
+  color: black;
+  margin-bottom: 40px;
+}
+
+.ket-carousel {
+  overflow: hidden;
+  
+}
+
+.ket-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: ket-scroll 25s linear infinite;
+}
+
+.ket-carousel:hover .ket-track {
+  animation-play-state: paused;
+}
+
+@keyframes ket-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ket-card {
+  width: 260px;
+  height: 380px;
+  border-radius: 24px;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.ket-card:hover {
+  transform: none;
+  z-index: 1;
+}
+
+/* Couleurs des plats - versions plus douces */
+.plat-0 { background-color: transparent; color: black; }
+.plat-1 { background-color: transparent; color: black; }
+.plat-2 { background-color: transparent; color: black; }
+.plat-3 { background-color: transparent; color: black; }
+.plat-4 { background-color: transparent; color: black; }
+
+.ket-image {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,0.25));
+  transition: transform 0.2s ease;
+}
+
+.ket-card:hover .ket-image {
+  transform: scale(1.05);
+}
+
+.ket-card:hover .ket-emoji {
+  transform: scale(1.15);
+}
+
+.ket-nom {
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.2;
+}
+
+.ket-prix {
+  background-color: rgba(0,0,0,0.25);
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.ket-btn {
+  background-color: rgb(124, 55, 30);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.ket-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.ket-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(15, 15, 15, 0.15);
+}
+
+.ket-header {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  background-image: url("/plats/Crepes-header.jpeg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  padding: 20px;
+}
+
+.ket-header-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.ket-header-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ket-header-right {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ket-cart-btn {
+  background: white;
+  color: rgb(118, 79, 36);
+  border: 1px solid rgb(162, 50, 50);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ket-header-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: white;
+}
+
+.ket-header-title {
+  margin: 0;
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 4px;
+}
+
+.ket-header-creperie {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  writing-mode: vertical-rl;
+}
+
+.ket-header-subtitle {
+  display: inline-block;
+  margin: 10px auto 4px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background-color: #D73A7C;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+.ket-header-subtitle2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgb(22, 19, 19);
+  padding: 12px 24px;
+  border-radius: 30px;
+  margin: 0 auto 40px auto;
+  max-width: fit-content;
+  white-space: normal;
+}
+
+.ket-header-tagline {
+  margin: 0 auto;
+  color: white;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .ket-header-title {
+    font-size: 4.5rem;
+  }
+  .ket-header-creperie {
+    font-size: 1.1rem;
+  }
+}
+/* Sur téléphone */
+@media (max-width: 600px) {
+  .ket-header {
+    min-height: 320px;
+    padding: 16px;
+  }
+  .ket-header-spacer {
+    width: 0;
+  }
+  .ket-header-right {
+    width: auto;
+  }
+  .ket-header-title {
+    font-size: 2rem;
+  }
+  .ket-header-subtitle {
+    font-size: 1.1rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== PANIER ===== */
+.panier-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+.panier-panel {
+  background: white;
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+  overflow-y: auto;
+}
+.panier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panier-top h2 { color: #000; }
+.panier-close {
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.panier-vide {
+  color: #666;
+  margin-top: 20px;
+}
+.panier-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+}
+.panier-item-img { border-radius: 10px; object-fit: cover; }
+.panier-item-infos { flex: 1; }
+.panier-item-nom { color: #000; font-weight: 700; margin: 0; }
+.panier-item-prix { color: #666; margin: 4px 0; }
+.panier-qty { display: flex; gap: 8px; align-items: center; }
+.panier-qty button {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  background: white;
+}
+.panier-qty span { color: #000; font-weight: 700; }
+.panier-item-total { color: #000; }
+.panier-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: #000;
+  font-weight: 700;
+}
+.panier-total-prix { font-weight: 800; font-size: 18px; }
+.panier-whatsapp {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ket-footer {
+  background: #2b1a12;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 0;
+}
+.ket-footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+}
+.ket-footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+.ket-footer-col h3 { font-size: 22px; margin-bottom: 10px; }
+.ket-footer-col h4 { font-size: 16px; margin-bottom: 10px; color: #ffcc70; }
+.ket-footer-col ul { list-style: none; padding: 0; }
+.ket-footer-col ul li { margin-bottom: 8px; }
+.ket-footer-col a { color: #ddd; text-decoration: none; }
+.ket-footer-col a:hover { color: #ffcc70; }
+.ket-footer-col p { color: #ccc; font-size: 14px; line-height: 1.6; }
+.ket-footer-bottom {
+  text-align: center;
+  border-top: 1px solid #444;
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+#steps {
+  background: transparent;
+  padding: 60px 0;
+}
+
+.steps-list {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps-list li {
+  flex: 1;
+  background: transparent;
+  text-align: center;
+  padding: 0;
+}
+
+.steps-icone {
+  width: 90px;
+  height: 90px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 22px auto;
+  background: transparent;
+  /* Pour avoir l'icône en noir comme sur ta photo */
+  filter: grayscale(1) brightness(0);
+}
+
+.steps-list h4 {
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.steps-list p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}
+/* VERSION RESPONSIVE - TÉLÉPHONE */
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 0 20px;
+  }
+
+  #steps {
+    padding: 40px 0;
+  }
+
+  .ket-header-subtitle2 {
+    font-size: 20px;
+    line-height: 1.3;
+    padding: 10px 16px;
+    max-width: 90%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .steps-list {
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .steps-list li {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .steps-icone {
+    width: 75px;
+    height: 75px;
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+
+  .steps-list h4 {
+    font-size: 16px;
+  }
+
+  .steps-list p {
+    font-size: 14px;
+  }
 }
